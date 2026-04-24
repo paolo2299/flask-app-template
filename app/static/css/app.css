@@ -1,0 +1,31 @@
+/* Loading indicator: hidden by default, shown by HTMX during requests */
+.htmx-indicator {
+    display: none;
+}
+.htmx-request .htmx-indicator,
+.htmx-request.htmx-indicator {
+    display: block;
+}
+
+/* Note list grid */
+.note-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.note-list article {
+    margin-bottom: 0;
+}
+
+.inline-form {
+    margin: 0;
+}
+
+.inline-form button {
+    margin-bottom: 0;
+}
+
+.form-error {
+    border-left: 4px solid var(--pico-del-color);
+}

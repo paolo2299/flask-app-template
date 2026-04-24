@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}New note - Flask App Template{% endblock %}
+{% block content %}
+<h1>New note</h1>
+
+{% if error %}
+<article class="form-error">
+    <strong>Could not save</strong>
+    <p>{{ error }}</p>
+</article>
+{% endif %}
+
+<form method="post" action="{{ url_for('notes.create') }}">
+    <label>
+        Title
+        <input type="text" name="title" required maxlength="200" value="{{ form.title }}">
+    </label>
+    <label>
+        Body
+        <textarea name="body" rows="6" maxlength="10000">{{ form.body }}</textarea>
+    </label>
+    <button type="submit">Save note</button>
+    <a href="{{ url_for('notes.index') }}" role="button" class="secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<hgroup>
+    <h1>Hello from the Flask App Template</h1>
+    <p>This is a starter repository, not a real application.</p>
+</hgroup>
+
+<article>
+    <p>
+        Use this repo as a scaffold when you bootstrap a new Flask project. It ships with
+        the app factory, a SQLite storage layer, Pico CSS + HTMX, a Docker-based local
+        workflow, and a GitHub Actions deploy pipeline.
+    </p>
+    <p>
+        The <a href="{{ url_for('notes.index') }}">Notes</a> page is a small demo that
+        writes to the database. Read the <a href="{{ url_for('pages.about') }}">About</a>
+        page for the stack overview.
+    </p>
+</article>
+{% endblock %}

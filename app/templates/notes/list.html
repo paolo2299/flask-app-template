@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Notes - Flask App Template{% endblock %}
+{% block content %}
+<hgroup>
+    <h1>Notes</h1>
+    <p>{{ notes|length }} note{{ 's' if notes|length != 1 else '' }} stored</p>
+</hgroup>
+
+<p>
+    <a role="button" href="{{ url_for('notes.new') }}">Add note</a>
+</p>
+
+{% if notes %}
+<div class="note-list">
+    {% for note in notes %}
+    <article>
+        <header><strong>{{ note.title }}</strong></header>
+        {% if note.body %}<p>{{ note.body }}</p>{% endif %}
+        <footer><small>{{ note.created_at }}</small></footer>
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<article>
+    <p>No notes yet. <a href="{{ url_for('notes.new') }}">Add your first one</a>.</p>
+</article>
+{% endif %}
+{% endblock %}

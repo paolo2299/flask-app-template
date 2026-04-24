@@ -1,0 +1,13 @@
+services:
+  flask-app:
+    environment:
+      FLASK_ENV: production
+    restart: unless-stopped
+    volumes:
+      - /srv/flask-app/data:/app/data
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

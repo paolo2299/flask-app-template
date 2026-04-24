@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About - Flask App Template{% endblock %}
+{% block content %}
+<h1>About this template</h1>
+
+<article>
+    <h2>Stack</h2>
+    <ul>
+        <li>Python 3.12 and Flask 3</li>
+        <li>gunicorn for production</li>
+        <li>SQLite via the standard <code>sqlite3</code> module</li>
+        <li>Pydantic v2 for form validation</li>
+        <li>Server-rendered Jinja templates with <a href="https://picocss.com/">Pico CSS</a></li>
+        <li><a href="https://htmx.org/">HTMX</a> for progressive enhancement</li>
+        <li>Docker Compose for local dev and production</li>
+        <li>GitHub Actions + GHCR + SSH deploy to a single VM</li>
+    </ul>
+</article>
+
+<article>
+    <h2>What to replace</h2>
+    <p>When you clone this as a new project, the first changes are:</p>
+    <ul>
+        <li>Rename <code>flask-app</code> references (Makefile, compose files, <code>/srv/</code> paths, workflow).</li>
+        <li>Update this page and <code>README.md</code>.</li>
+        <li>Replace the <code>notes</code> feature with your real domain in <code>app/storage/</code>, <code>app/routes/</code>, <code>app/schemas/</code>.</li>
+        <li>Uncomment the <code>push:</code> trigger in <code>.github/workflows/deploy.yml</code>.</li>
+    </ul>
+</article>
+{% endblock %}
